@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lloyds — Giving &amp; Legacy</title>
+<style>
+  :root {
+    --green-900: #024731;
+    --green-800: #006a4d;
+    --green-700: #0a8a5f;
+    --green-50:  #e8f3ee;
+    --green-25:  #f3f8f5;
+    --ink:       #14201a;
+    --ink-2:     #4a5a52;
+    --line:      #d6e0db;
+    --paper:     #ffffff;
+    --bg:        #f4efe7;
+    --accent:    #c79b3c;
+    --danger:    #b3322c;
+    --shadow:    0 10px 30px rgba(2, 71, 49, .08), 0 2px 6px rgba(2, 71, 49, .06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* ===== Top app bar ===== */
+  .appbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--green-900);
+    color: #fff;
+    padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .02em; }
+  .brand svg { width: 28px; height: 28px; }
+  .brand .sub { font-weight: 400; opacity: .8; margin-left: 8px; border-left: 1px solid rgba(255,255,255,.25); padding-left: 12px; font-size: 14px; }
+  .stepper { display: flex; gap: 6px; }
+  .stepper .dot { width: 26px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); transition: background .2s; }
+  .stepper .dot.active { background: var(--accent); }
+  .stepper .dot.done { background: rgba(255,255,255,.65); }
+  .topnav-actions { display: flex; align-items: center; gap: 14px; }
+  .pill { font-size: 12px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; opacity: .85; }
+  .btn-reset { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3); padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+  .btn-reset:hover { background: rgba(255,255,255,.08); }
+
+  /* ===== Layout ===== */
+  .stage {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 28px 80px;
+  }
+  .screen { display: none; animation: fade .35s ease; }
+  .screen.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .frame-tag {
+    display: inline-block;
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--green-800); font-weight: 600; margin-bottom: 8px;
+  }
+  h1 { font-size: 36px; line-height: 1.15; margin: 0 0 14px; color: var(--ink); letter-spacing: -.01em; }
+  h2 { font-size: 22px; margin: 0 0 12px; color: var(--ink); }
+  h3 { font-size: 16px; margin: 0 0 6px; color: var(--ink); }
+  p  { line-height: 1.55; color: var(--ink-2); margin: 0 0 14px; }
+  .lead { font-size: 18px; color: var(--ink-2); max-width: 720px; }
+
+  /* ===== Buttons ===== */
+  .btn {
+    appearance: none; border: 0; cursor: pointer;
+    font-family: inherit; font-weight: 600; font-size: 15px;
+    padding: 12px 20px; border-radius: 8px;
+    background: var(--green-800); color: #fff;
+    transition: background .15s, transform .05s;
+  }
+  .btn:hover { background: var(--green-900); }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary { background: #fff; color: var(--green-800); border: 1px solid var(--green-800); }
+  .btn.secondary:hover { background: var(--green-50); }
+  .btn.ghost { background: transparent; color: var(--green-800); }
+  .btn.ghost:hover { background: var(--green-50); }
+  .btn.lg { padding: 14px 24px; font-size: 16px; }
+
+  .actions { display: flex; gap: 12px; align-items: center; margin-top: 24px; flex-wrap: wrap; }
+
+  /* ===== Card ===== */
+  .card { background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 24px; }
+  .card.muted { background: var(--green-25); }
+  .grid { display: grid; gap: 16px; }
+
+  /* ===== Frame 1: Banking home phone mock ===== */
+  .home-layout { display: grid; grid-template-columns: 360px 1fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .home-layout { grid-template-columns: 1fr; } }
+  .phone {
+    width: 320px; height: 640px;
+    background: #fff; border-radius: 38px;
+    box-shadow: 0 30px 60px rgba(2,71,49,.18), 0 0 0 10px #1a1a1a, 0 0 0 12px #2b2b2b;
+    margin: 24px auto; overflow: hidden; position: relative;
+    display: flex; flex-direction: column;
+  }
+  .phone .notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 110px; height: 22px; background: #1a1a1a; border-radius: 0 0 14px 14px; z-index: 4; }
+  .phone-status { display: flex; justify-content: space-between; align-items: center; padding: 10px 22px 6px; font-size: 11px; font-weight: 600; color: var(--ink); }
+  .phone-brand { padding: 8px 18px 6px; display: flex; align-items: center; gap: 8px; }
+  .phone-brand .logo { width: 18px; height: 18px; }
+  .phone-brand span { font-weight: 700; font-size: 14px; color: var(--green-900); letter-spacing: .04em; }
+  .phone-body { padding: 12px 18px 18px; overflow: auto; flex: 1; }
+  .greet { font-size: 16px; font-weight: 600; margin: 6px 0 10px; }
+  .acct { background: var(--green-25); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; font-size: 13px; }
+  .acct b { color: var(--green-900); }
+  .tile-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .tile {
+    aspect-ratio: 1; border-radius: 10px; background: #fff; border: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--ink); text-align: center; padding: 6px; gap: 4px;
+    cursor: pointer;
+  }
+  .tile svg { width: 22px; height: 22px; color: var(--green-800); }
+  .tile.highlight {
+    background: linear-gradient(155deg, var(--green-800), var(--green-900));
+    color: #fff; border: none;
+    box-shadow: 0 8px 18px rgba(2,71,49,.25);
+    position: relative;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .tile.highlight svg { color: #fff; }
+  .tile.highlight .sub { font-size: 9px; opacity: .85; font-weight: 400; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); box-shadow: 0 12px 24px rgba(2,71,49,.35); } }
+  .promo { background: #fff8ec; border: 1px solid #f1dfb0; padding: 8px 10px; border-radius: 8px; font-size: 11px; color: #6b4f12; }
+
+  .home-copy h1 { font-size: 44px; }
+
+  /* ===== Frame 2: Values quiz ===== */
+  .quiz-grid { display: grid; gap: 20px; }
+  .question { border-top: 1px solid var(--line); padding-top: 18px; }
+  .question:first-of-type { border-top: 0; padding-top: 0; }
+  .question .q-label { font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all .12s;
+  }
+  .chip:hover { border-color: var(--green-800); color: var(--green-900); }
+  .chip.selected {
+    background: var(--green-800); color: #fff; border-color: var(--green-800);
+  }
+  .chip.selected::before { content: "✓"; font-weight: 700; }
+  .slider-row { display: grid; grid-template-columns: 140px 1fr 140px; align-items: center; gap: 12px; }
+  .slider-row input[type=range] { width: 100%; accent-color: var(--green-800); }
+  .slider-row .label { font-size: 13px; color: var(--ink-2); }
+  .quiz-side { background: var(--green-25); border-radius: 14px; padding: 18px; font-size: 14px; }
+  .quiz-layout { display: grid; grid-template-columns: 1fr 280px; gap: 24px; }
+  @media (max-width: 800px) { .quiz-layout { grid-template-columns: 1fr; } }
+
+  /* ===== Frame 3: Giving Profile ===== */
+  .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .theme {
+    background: #fff; border-radius: 14px; padding: 18px; border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+  }
+  .theme .icon { width: 38px; height: 38px; border-radius: 10px; background: var(--green-50); color: var(--green-800); display: grid; place-items: center; }
+  .theme .icon svg { width: 22px; height: 22px; }
+  .theme .match { font-size: 12px; color: var(--green-800); font-weight: 600; }
+  .profile-strip {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--green-900), var(--green-800));
+    color: #fff; padding: 22px; border-radius: 14px; margin-bottom: 22px;
+  }
+  .profile-strip .stat { min-width: 140px; }
+  .profile-strip .stat .n { font-size: 28px; font-weight: 700; }
+  .profile-strip .stat .l { font-size: 12px; opacity: .85; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ===== Frame 4: Charity grid ===== */
+  .charity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .charity {
+    background: #fff; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    display: flex; flex-direction: column; cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .charity:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(2,71,49,.12); }
+  .charity .hero {
+    height: 140px; background: linear-gradient(135deg, var(--green-700), var(--green-900));
+    color: #fff; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .charity .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(255,255,255,.18), transparent 60%);
+  }
+  .charity.h-2 .hero { background: linear-gradient(135deg, #6b8e3e, #324614); }
+  .charity.h-3 .hero { background: linear-gradient(135deg, #c79b3c, #7a5a18); }
+  .charity.h-4 .hero { background: linear-gradient(135deg, #4a7ba6, #1f3a55); }
+  .charity.h-5 .hero { background: linear-gradient(135deg, #a35b8e, #4b1e3b); }
+  .charity.h-6 .hero { background: linear-gradient(135deg, #c45642, #6e2618); }
+  .badge {
+    background: rgba(255,255,255,.92); color: var(--green-900);
+    font-size: 11px; padding: 4px 8px; border-radius: 6px;
+    font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+    align-self: flex-start;
+  }
+  .badge svg { width: 12px; height: 12px; }
+  .charity .body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+  .charity h3 { margin-bottom: 4px; }
+  .charity .sub { font-size: 12px; color: var(--ink-2); margin-bottom: 10px; }
+  .charity .why {
+    font-size: 13px; color: var(--green-900);
+    background: var(--green-50); padding: 8px 10px;
+    border-radius: 6px; margin-top: auto;
+  }
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center;
+  }
+  .filter-bar .label { font-size: 13px; color: var(--ink-2); margin-right: 6px; }
+
+  /* ===== Frame 5: Charity detail ===== */
+  .detail-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+  @media (max-width: 860px) { .detail-layout { grid-template-columns: 1fr; } }
+  .detail-hero {
+    background: linear-gradient(135deg, var(--green-700), var(--green-900));
+    border-radius: 14px; padding: 30px; color: #fff;
+    margin-bottom: 22px;
+  }
+  .detail-hero h1 { color: #fff; margin-bottom: 6px; }
+  .detail-hero .meta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; opacity: .92; }
+  .impact-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+  .stat-card { background: #fff; border-radius: 12px; padding: 16px; text-align: center; border: 1px solid var(--line); }
+  .stat-card .n { font-size: 26px; font-weight: 700; color: var(--green-900); }
+  .stat-card .l { font-size: 12px; color: var(--ink-2); }
+  .story {
+    background: #fff; border-radius: 14px; padding: 22px; border: 1px solid var(--line);
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .story .avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #8c6b1f);
+    color: #fff; display: grid; place-items: center; font-weight: 700; flex-shrink: 0;
+  }
+  .story blockquote { margin: 0; font-style: italic; color: var(--ink); }
+  .story .by { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+  .donate-card { background: var(--green-25); border-radius: 14px; padding: 22px; position: sticky; top: 100px; }
+  .amount-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+  .amount-btn {
+    padding: 10px; border: 1px solid var(--line); background: #fff; border-radius: 8px;
+    font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .amount-btn.selected { background: var(--green-800); color: #fff; border-color: var(--green-800); }
+  .impact-preview {
+    background: #fff; border-left: 3px solid var(--green-800);
+    padding: 10px 12px; border-radius: 6px; font-size: 13px; margin: 12px 0;
+  }
+
+  /* ===== Frame 6: Adviser ===== */
+  .adviser-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 760px) { .adviser-layout { grid-template-columns: 1fr; } }
+  .adviser-card {
+    background: #fff; border-radius: 14px; padding: 26px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .adviser-photo {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: linear-gradient(135deg, #4a7ba6, #1f3a55);
+    color: #fff; display: grid; place-items: center;
+    font-size: 32px; font-weight: 700; margin-bottom: 14px;
+  }
+  .availability {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--green-800); font-weight: 600;
+    background: var(--green-50); padding: 4px 10px; border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .availability::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green-700);
+    box-shadow: 0 0 0 4px rgba(10,138,95,.2);
+  }
+  .slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .slot {
+    border: 1px solid var(--line); background: #fff;
+    padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer;
+  }
+  .slot:hover { border-color: var(--green-800); }
+  .slot.selected { background: var(--green-800); color: #fff; border-color: var(--green-800); }
+  .mirror-screen {
+    background: #14201a; color: #fff; border-radius: 14px; padding: 22px;
+    font-family: "SF Mono", Consolas, monospace; font-size: 13px; line-height: 1.7;
+  }
+  .mirror-screen .title { color: var(--accent); font-weight: 600; margin-bottom: 12px; font-family: "Inter", sans-serif; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+  .mirror-screen .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,.12); }
+  .mirror-screen .row:last-child { border: 0; }
+  .mirror-screen .row .k { opacity: .65; }
+
+  /* ===== Frame 7: Impact dashboard ===== */
+  .dash-top {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px;
+  }
+  @media (max-width: 760px) { .dash-top { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: #fff; border-radius: 14px; padding: 20px;
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .kpi .l { font-size: 12px; color: var(--ink-2); letter-spacing: .08em; text-transform: uppercase; }
+  .kpi .n { font-size: 32px; font-weight: 700; color: var(--green-900); margin: 6px 0 2px; }
+  .kpi .delta { font-size: 12px; color: var(--green-700); }
+  .kpi .delta.neg { color: var(--danger); }
+
+  .dash-main { display: grid; grid-template-columns: 1fr 320px; gap: 22px; }
+  @media (max-width: 900px) { .dash-main { grid-template-columns: 1fr; } }
+  .chart-card { background: #fff; border-radius: 14px; padding: 22px; box-shadow: var(--shadow); }
+  .bars { display: grid; gap: 12px; margin-top: 12px; }
+  .bar-row { display: grid; grid-template-columns: 140px 1fr 60px; align-items: center; gap: 10px; font-size: 13px; }
+  .bar-track { height: 10px; background: var(--green-25); border-radius: 5px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--green-700), var(--green-900)); border-radius: 5px; transition: width 1s ease; }
+
+  .timeline { background: #fff; border-radius: 14px; padding: 22px; box-shadow: var(--shadow); }
+  .t-item { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .t-item:last-child { border-bottom: 0; }
+  .t-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green-700); margin-top: 6px; }
+  .t-meta { font-size: 11px; color: var(--ink-2); letter-spacing: .04em; text-transform: uppercase; }
+
+  /* ===== Frame 8: Story ===== */
+  .story-frame {
+    background: linear-gradient(135deg, var(--green-900), var(--green-800));
+    color: #fff; border-radius: 18px; padding: 50px; text-align: center;
+  }
+  .story-frame .headline { font-size: 34px; font-weight: 700; line-height: 1.2; max-width: 760px; margin: 18px auto; }
+  .story-frame .quote {
+    font-size: 18px; opacity: .9; max-width: 600px; margin: 0 auto 30px;
+    font-style: italic;
+  }
+  .story-frame .btn { background: var(--accent); color: #14201a; }
+  .story-frame .btn:hover { background: #b3892e; }
+
+  /* ===== Navigation footer ===== */
+  .nav-footer {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #fff; border-top: 1px solid var(--line);
+    padding: 14px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 40;
+  }
+  .nav-footer .progress {
+    flex: 1; margin: 0 24px; height: 6px; background: var(--green-25);
+    border-radius: 3px; overflow: hidden; max-width: 400px;
+  }
+  .nav-footer .progress-fill { height: 100%; background: var(--green-800); width: 12.5%; transition: width .35s; }
+  .nav-footer .step-label { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+
+  /* ===== Misc ===== */
+  .icon-circle {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--green-50); color: var(--green-800);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .icon-circle svg { width: 22px; height: 22px; }
+  .row-flex { display: flex; align-items: center; gap: 14px; }
+  .divider { height: 1px; background: var(--line); margin: 20px 0; }
+  .helper { font-size: 13px; color: var(--ink-2); }
+  .toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: var(--green-900); color: #fff;
+    padding: 12px 20px; border-radius: 8px; font-size: 14px;
+    box-shadow: var(--shadow); opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, -8px); }
+
+  /* Disclaimer ribbon */
+  .disclaimer {
+    background: #fff8ec;
+    border-bottom: 1px solid #f1dfb0;
+    color: #6b4f12;
+    font-size: 13px;
+    text-align: center;
+    padding: 8px 16px;
+    line-height: 1.4;
+  }
+  .disclaimer strong { color: #4a3508; }
+</style>
+</head>
+<body>
+
+<div class="disclaimer">
+  <strong>Concept prototype</strong> · Not affiliated with, endorsed by, or representative of Lloyds Bank plc. Built for illustrative discussion only. All figures, charities, advisers, and clients shown are fictional.
+</div>
+
+<!-- ==================== Top app bar ==================== -->
+<div class="appbar">
+  <div class="brand">
+    <!-- Lloyds-style horse silhouette (simple decorative mark) -->
+    <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+      <path d="M14 48c2-10 8-14 14-16-2-3-1-7 2-9 2-1 4-1 6 1l5-6c2-2 5-2 7 0 1 1 1 3 0 4l-3 4c4 2 6 6 6 11 0 9-7 17-19 17-7 0-13-3-18-6z"/>
+    </svg>
+    <span>LLOYDS BANK</span>
+    <span class="sub">Giving &amp; Legacy</span>
+  </div>
+  <div class="stepper" id="stepper">
+    <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div>
+  </div>
+  <div class="topnav-actions">
+    <span class="pill">Prototype</span>
+    <button class="btn-reset" onclick="resetAll()">Restart</button>
+  </div>
+</div>
+
+<div class="stage">
+
+<!-- ==================== Frame 1: Entry ==================== -->
+<section class="screen active" data-step="1">
+  <div class="home-layout">
+    <div class="phone" aria-label="Lloyds mobile banking app">
+      <div class="notch"></div>
+      <div class="phone-status"><span>9:41</span><span>● ● ●</span></div>
+      <div class="phone-brand">
+        <svg class="logo" viewBox="0 0 64 64" fill="#024731"><path d="M14 48c2-10 8-14 14-16-2-3-1-7 2-9 2-1 4-1 6 1l5-6c2-2 5-2 7 0 1 1 1 3 0 4l-3 4c4 2 6 6 6 11 0 9-7 17-19 17-7 0-13-3-18-6z"/></svg>
+        <span>LLOYDS BANK</span>
+      </div>
+      <div class="phone-body">
+        <div class="greet">Welcome back, Sarah</div>
+        <div class="acct"><span>Current Account</span><b>£12,452.75</b></div>
+        <div class="acct"><span>Savings</span><b>£25,300.50</b></div>
+        <div class="acct"><span>ISA</span><b>£38,109.20</b></div>
+
+        <div class="tile-row">
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M5 8h14M5 16h14"/></svg>Make<br>Payment</div>
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>Investments</div>
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>Statements</div>
+        </div>
+        <div class="tile-row">
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9v9H3z"/></svg>Mortgages</div>
+          <div class="tile highlight" onclick="goTo(2)" title="Open Giving &amp; Legacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+            Giving &amp; Legacy
+            <span class="sub">Create a lasting impact</span>
+          </div>
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg>Insurance</div>
+        </div>
+
+        <div class="promo">✨ New: Discover how your values can shape your giving</div>
+      </div>
+    </div>
+
+    <div class="home-copy">
+      <span class="frame-tag">Frame 1 — Entry point</span>
+      <h1>I want to give back<br>— but where do I start?</h1>
+      <p class="lead">Affluent Lloyds clients want to give in ways that reflect their values, families, and legacy. Today, complexity, opacity, and fragmented guidance hold them back.</p>
+      <p class="lead"><strong>Giving &amp; Legacy</strong> is a new, trusted entry point inside the Lloyds app — designed to turn good intentions into confident, purposeful action.</p>
+      <div class="actions">
+        <button class="btn lg" onclick="goTo(2)">Open Giving &amp; Legacy →</button>
+        <button class="btn ghost" onclick="goTo(7)">Skip to dashboard</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Frame 2: Values quiz ==================== -->
+<section class="screen" data-step="2">
+  <span class="frame-tag">Frame 2 — Values &amp; legacy matching</span>
+  <h1>Discover your giving journey</h1>
+  <p class="lead">A short, conversational on-ramp. Pick what matters most — we'll translate it into giving themes you can actually act on.</p>
+
+  <div class="quiz-layout" style="margin-top: 24px;">
+    <div class="card quiz-grid">
+
+      <div class="question">
+        <div class="q-label">1. What values matter most to you?</div>
+        <div class="chips" data-q="values" data-multi="true">
+          <div class="chip" data-v="children">Helping children &amp; youth</div>
+          <div class="chip" data-v="community">Supporting my community</div>
+          <div class="chip" data-v="environment">Protecting the environment</div>
+          <div class="chip" data-v="medical">Advancing medical research</div>
+          <div class="chip" data-v="education">Education &amp; mentorship</div>
+          <div class="chip" data-v="health">Health &amp; wellbeing</div>
+          <div class="chip" data-v="poverty">Poverty &amp; homelessness</div>
+          <div class="chip" data-v="arts">Arts &amp; culture</div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">2. What kind of legacy do you want to create?</div>
+        <div class="chips" data-q="legacy" data-multi="true">
+          <div class="chip" data-v="local">Make a local impact</div>
+          <div class="chip" data-v="lasting">Create lasting change</div>
+          <div class="chip" data-v="family">Involve my family</div>
+          <div class="chip" data-v="memorial">A memorial in someone's name</div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">3. How would you like to give?</div>
+        <div class="chips" data-q="how" data-multi="false">
+          <div class="chip" data-v="oneoff">One-off donation</div>
+          <div class="chip" data-v="monthly">Regular monthly giving</div>
+          <div class="chip" data-v="legacy">As part of my estate plan</div>
+          <div class="chip" data-v="explore">I'm still exploring</div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">4. Where should your impact focus?</div>
+        <div class="slider-row">
+          <span class="label">Local</span>
+          <input type="range" min="0" max="100" value="40" id="impactSlider" />
+          <span class="label">Global</span>
+        </div>
+        <div class="helper" id="sliderReadout">Mostly local impact, with some global reach</div>
+      </div>
+    </div>
+
+    <div class="quiz-side">
+      <strong>Why we ask</strong>
+      <p style="margin-top: 8px; font-size: 13px;">Your answers stay private. We use them only to suggest credible, trusted causes through Lloyds Foundation partners.</p>
+      <div class="divider"></div>
+      <div class="row-flex">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+        </div>
+        <div style="font-size: 13px;">Trusted by <strong>Lloyds Bank Foundation</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn ghost" onclick="goTo(1)">← Back</button>
+    <button class="btn lg" onclick="generateProfile()">See my giving profile →</button>
+  </div>
+</section>
+
+<!-- ==================== Frame 3: Personalised profile ==================== -->
+<section class="screen" data-step="3">
+  <span class="frame-tag">Frame 3 — Your personalised profile</span>
+  <h1>Your values, translated into giving themes</h1>
+  <p class="lead">Based on what matters to you, here's how your giving could be shaped. Each theme connects to vetted, real-world charities.</p>
+
+  <div class="profile-strip" style="margin-top: 22px;">
+    <div class="stat"><div class="n" id="profile-themes">4</div><div class="l">Giving Themes</div></div>
+    <div class="stat"><div class="n" id="profile-charities">12</div><div class="l">Matched Charities</div></div>
+    <div class="stat"><div class="n">98%</div><div class="l">Match Confidence</div></div>
+    <div class="stat"><div class="n">Lloyds</div><div class="l">Foundation Verified</div></div>
+  </div>
+
+  <div class="themes" id="themesGrid">
+    <!-- populated dynamically -->
+  </div>
+
+  <div class="actions">
+    <button class="btn ghost" onclick="goTo(2)">← Refine my answers</button>
+    <button class="btn lg" onclick="goTo(4)">Show me matched charities →</button>
+  </div>
+</section>
+
+<!-- ==================== Frame 4: Charity discovery ==================== -->
+<section class="screen" data-step="4">
+  <span class="frame-tag">Frame 4 — Curated charity recommendations</span>
+  <h1>Trusted causes, matched to you</h1>
+  <p class="lead">Every charity below is independently vetted by Lloyds Bank Foundation. Tap any card to explore its work, impact, and stories.</p>
+
+  <div class="filter-bar" style="margin-top: 22px;">
+    <span class="label">Filter:</span>
+    <div class="chip selected" onclick="toggleFilter(this)">All</div>
+    <div class="chip" onclick="toggleFilter(this)">Local impact</div>
+    <div class="chip" onclick="toggleFilter(this)">Family-focused</div>
+    <div class="chip" onclick="toggleFilter(this)">Urgent need</div>
+    <div class="chip" onclick="toggleFilter(this)">Legacy</div>
+    <div class="chip" onclick="toggleFilter(this)">Lloyds Foundation</div>
+  </div>
+
+  <div class="charity-grid">
+    <div class="charity h-1" onclick="openCharity('hope')">
+      <div class="hero">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4 5 5-9 9-9-9z"/></svg>Lloyds Foundation Partner</span>
+        <h3 style="color:#fff;">Hope Community Centre</h3>
+      </div>
+      <div class="body">
+        <div class="sub">Helping local families in need · Manchester</div>
+        <div class="why">Matches: Community · Local impact · Children</div>
+      </div>
+    </div>
+
+    <div class="charity h-2" onclick="openCharity('bright')">
+      <div class="hero">
+        <span class="badge">Verified</span>
+        <h3 style="color:#fff;">Bright Futures Initiative</h3>
+      </div>
+      <div class="body">
+        <div class="sub">Youth education &amp; mentoring · Nationwide</div>
+        <div class="why">Matches: Education · Children &amp; youth</div>
+      </div>
+    </div>
+
+    <div class="charity h-3" onclick="openCharity('green')">
+      <div class="hero">
+        <span class="badge">Climate</span>
+        <h3 style="color:#fff;">Green Earth Trust</h3>
+      </div>
+      <div class="body">
+        <div class="sub">Reforestation &amp; conservation · UK</div>
+        <div class="why">Matches: Environment · Lasting change</div>
+      </div>
+    </div>
+
+    <div class="charity h-4" onclick="openCharity('haven')">
+      <div class="hero">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4 5 5-9 9-9-9z"/></svg>Lloyds Foundation Partner</span>
+        <h3 style="color:#fff;">Safe Haven Women's Shelter</h3>
+      </div>
+      <div class="body">
+        <div class="sub">Crisis support for women · Birmingham</div>
+        <div class="why">Matches: Community · Urgent need</div>
+      </div>
+    </div>
+
+    <div class="charity h-5" onclick="openCharity('youth')">
+      <div class="hero">
+        <span class="badge">Verified</span>
+        <h3 style="color:#fff;">Youth Sports for Change</h3>
+      </div>
+      <div class="body">
+        <div class="sub">Building confidence through sport · UK</div>
+        <div class="why">Matches: Children &amp; youth · Community</div>
+      </div>
+    </div>
+
+    <div class="charity h-6" onclick="openCharity('heritage')">
+      <div class="hero">
+        <span class="badge">Legacy</span>
+        <h3 style="color:#fff;">Heritage Preservation Fund</h3>
+      </div>
+      <div class="body">
+        <div class="sub">Saving local history · England &amp; Wales</div>
+        <div class="why">Matches: Arts &amp; culture · Legacy</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn ghost" onclick="goTo(3)">← Profile</button>
+    <button class="btn lg" onclick="openCharity('hope')">Explore Hope Community Centre →</button>
+  </div>
+</section>
+
+<!-- ==================== Frame 5: Charity detail ==================== -->
+<section class="screen" data-step="5">
+  <span class="frame-tag">Frame 5 — Transparent, trust-building charity page</span>
+
+  <div class="detail-hero">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4 5 5-9 9-9-9z"/></svg>Lloyds Foundation Partner · Established 1998</span>
+    <h1 style="margin-top: 12px;">Hope Community Centre</h1>
+    <p style="color: rgba(255,255,255,.92); margin: 0;">A grassroots organisation supporting low-income families across Greater Manchester with food, education, and emergency support.</p>
+    <div class="meta">
+      <span>📍 Manchester, UK</span>
+      <span>★ 4.9 / 5 trust rating</span>
+      <span>✓ Full financials published</span>
+      <span>£ 92p of every £1 reaches programmes</span>
+    </div>
+  </div>
+
+  <div class="detail-layout">
+    <div>
+      <div class="impact-stats">
+        <div class="stat-card"><div class="n">150</div><div class="l">Families supported (2024)</div></div>
+        <div class="stat-card"><div class="n">300+</div><div class="l">Meals provided weekly</div></div>
+        <div class="stat-card"><div class="n">80</div><div class="l">Children tutored</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 22px;">
+        <h2>What your gift does</h2>
+        <div class="bars">
+          <div class="bar-row"><span>£25 — School supplies</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><span class="helper">5 kits</span></div>
+          <div class="bar-row"><span>£50 — Family meals</span><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><span class="helper">1 month</span></div>
+          <div class="bar-row"><span>£100 — Emergency aid</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="helper">1 family</span></div>
+          <div class="bar-row"><span>£250 — Tutoring</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="helper">1 child / term</span></div>
+        </div>
+      </div>
+
+      <div class="story">
+        <div class="avatar">W</div>
+        <div>
+          <blockquote>"After my husband lost his job, Hope Community Centre helped us with food, school clothes for our two boys, and tutoring so they didn't fall behind. They didn't just give us money — they gave us back our footing."</blockquote>
+          <div class="by">— Marie W., beneficiary family</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="donate-card">
+        <h2 style="margin-top: 0;">Make a gift</h2>
+        <p style="margin-bottom: 10px;">Choose an amount — see the real impact instantly.</p>
+        <div class="amount-row">
+          <button class="amount-btn" onclick="pickAmount(this, 25)">£25</button>
+          <button class="amount-btn selected" onclick="pickAmount(this, 100)">£100</button>
+          <button class="amount-btn" onclick="pickAmount(this, 250)">£250</button>
+          <button class="amount-btn" onclick="pickAmount(this, 500)">£500</button>
+        </div>
+        <div class="impact-preview" id="impactPreview">
+          <strong>Your £100</strong> will provide emergency aid for <strong>1 family</strong> this month.
+        </div>
+        <button class="btn lg" style="width: 100%; margin-bottom: 10px;" onclick="confirmDonation()">Give securely</button>
+        <button class="btn secondary" style="width: 100%;" onclick="goTo(6)">💬 Speak to an adviser first</button>
+        <div class="helper" style="text-align: center; margin-top: 14px;">🔒 Processed through your Lloyds account</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn ghost" onclick="goTo(4)">← Back to charities</button>
+    <button class="btn" onclick="goTo(6)">Continue →</button>
+  </div>
+</section>
+
+<!-- ==================== Frame 6: Adviser ==================== -->
+<section class="screen" data-step="6">
+  <span class="frame-tag">Frame 6 — Adviser touchpoint</span>
+  <h1>Expert support, when it matters</h1>
+  <p class="lead">Your adviser sees a mirrored view of your giving profile, so the conversation starts where you are — not from scratch.</p>
+
+  <div class="adviser-layout" style="margin-top: 22px;">
+    <div class="adviser-card">
+      <div class="adviser-photo">DM</div>
+      <h2 style="margin-bottom: 4px;">David Murray</h2>
+      <div class="helper">Senior Private Banking Adviser · 12 yrs</div>
+      <div class="availability">Available today</div>
+      <p style="font-size: 14px;">Specialises in legacy planning, inheritance tax, and philanthropic giving. Has worked with Lloyds Foundation since 2019.</p>
+
+      <strong style="margin-top: 8px;">Book a 30-min conversation</strong>
+      <div class="slots">
+        <div class="slot" onclick="pickSlot(this)">Today 2:00pm</div>
+        <div class="slot selected" onclick="pickSlot(this)">Tomorrow 10:30am</div>
+        <div class="slot" onclick="pickSlot(this)">Tomorrow 3:00pm</div>
+        <div class="slot" onclick="pickSlot(this)">Fri 11:00am</div>
+      </div>
+
+      <button class="btn lg" style="margin-top: 22px; width: 100%;" onclick="bookAdviser()">Confirm video call</button>
+    </div>
+
+    <div class="mirror-screen">
+      <div class="title">▶ Adviser view — Sarah's profile</div>
+      <div class="row"><span class="k">Client</span><span>Sarah Thompson · Premier</span></div>
+      <div class="row"><span class="k">Top values</span><span id="adv-values">Community, Children, Local</span></div>
+      <div class="row"><span class="k">Giving style</span><span id="adv-style">Monthly regular giving</span></div>
+      <div class="row"><span class="k">Shortlisted</span><span>Hope Community Centre</span></div>
+      <div class="row"><span class="k">Intent</span><span>£100 / month</span></div>
+      <div class="row"><span class="k">Legacy interest</span><span>Yes — IHT planning</span></div>
+      <div class="row"><span class="k">Foundation match</span><span style="color: var(--accent);">Strong (3 partners)</span></div>
+      <div class="row"><span class="k">Flag</span><span>Asked about estate plan</span></div>
+
+      <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,.18); font-family: Inter, sans-serif; font-size: 13px; color: rgba(255,255,255,.75);">
+        💡 Suggested talking points are auto-generated so advisers feel equipped, not under-prepared.
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn ghost" onclick="goTo(5)">← Back</button>
+    <button class="btn lg" onclick="goTo(7)">See my impact dashboard →</button>
+  </div>
+</section>
+
+<!-- ==================== Frame 7: Impact dashboard ==================== -->
+<section class="screen" data-step="7">
+  <span class="frame-tag">Frame 7 — Confidence through transparency</span>
+  <h1>Your giving impact</h1>
+  <p class="lead">Live, transparent tracking of where your money goes and the lives it touches — designed to reassure, not overwhelm.</p>
+
+  <div class="dash-top" style="margin-top: 22px;">
+    <div class="kpi"><div class="l">Total Given (2024)</div><div class="n">£7,200</div><div class="delta">▲ 18% vs last year</div></div>
+    <div class="kpi"><div class="l">Lives Impacted</div><div class="n">255</div><div class="delta">Direct beneficiaries</div></div>
+    <div class="kpi"><div class="l">Charities Supported</div><div class="n">4</div><div class="delta">All Foundation-verified</div></div>
+    <div class="kpi"><div class="l">Tax Relief Tracked</div><div class="n">£1,800</div><div class="delta">Gift Aid + higher rate</div></div>
+  </div>
+
+  <div class="dash-main">
+    <div>
+      <div class="chart-card" style="margin-bottom: 22px;">
+        <h2>Donation breakdown</h2>
+        <div class="bars">
+          <div class="bar-row"><span>Local community (40%)</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="helper">£2,880</span></div>
+          <div class="bar-row"><span>Youth programmes (35%)</span><div class="bar-track"><div class="bar-fill" style="width:35%"></div></div><span class="helper">£2,520</span></div>
+          <div class="bar-row"><span>Environment (15%)</span><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div><span class="helper">£1,080</span></div>
+          <div class="bar-row"><span>Crisis support (10%)</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="helper">£720</span></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h2>Real-world outcomes</h2>
+        <div class="impact-stats">
+          <div class="stat-card"><div class="n">120</div><div class="l">Families supported</div></div>
+          <div class="stat-card"><div class="n">85</div><div class="l">Youths mentored</div></div>
+          <div class="stat-card"><div class="n">1,600</div><div class="l">Trees planted</div></div>
+        </div>
+        <p class="helper" style="margin-top: 4px;">Source: Lloyds Foundation impact reports, verified quarterly.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <h2>Recent updates</h2>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-meta">2 days ago · Hope Community Centre</div>
+          <div>Your £100 helped the Wilson family with emergency aid.</div>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot" style="background: var(--accent);"></div>
+        <div>
+          <div class="t-meta">1 week ago · Bright Futures</div>
+          <div>3 students you sponsor passed their GCSEs.</div>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot" style="background: #4a7ba6;"></div>
+        <div>
+          <div class="t-meta">2 weeks ago · Green Earth Trust</div>
+          <div>250 trees planted in Snowdonia, partly funded by you.</div>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div>
+          <div class="t-meta">1 month ago · Tax</div>
+          <div>£420 Gift Aid reclaimed and added to your impact.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn ghost" onclick="goTo(6)">← Back</button>
+    <button class="btn lg" onclick="goTo(8)">See the human impact →</button>
+  </div>
+</section>
+
+<!-- ==================== Frame 8: Story / payoff ==================== -->
+<section class="screen" data-step="8">
+  <span class="frame-tag">Frame 8 — The emotional payoff</span>
+
+  <div class="story-frame">
+    <div style="font-size: 14px; letter-spacing: .2em; opacity: .7;">YOUR GIVING THIS MONTH</div>
+    <div class="headline">"Because of your support, 12 families in your community received emergency financial help this month."</div>
+    <div class="quote">— Hope Community Centre · Manchester</div>
+
+    <div style="display: flex; justify-content: center; gap: 40px; margin: 30px 0; flex-wrap: wrap;">
+      <div><div style="font-size: 36px; font-weight: 700;">12</div><div style="opacity: .8; font-size: 13px;">Families helped</div></div>
+      <div><div style="font-size: 36px; font-weight: 700;">48</div><div style="opacity: .8; font-size: 13px;">Children supported</div></div>
+      <div><div style="font-size: 36px; font-weight: 700;">£3,600</div><div style="opacity: .8; font-size: 13px;">Direct aid</div></div>
+    </div>
+
+    <button class="btn lg" onclick="showToast('Story shared with your family circle')">Share with family</button>
+    <button class="btn lg" style="background: transparent; border: 1px solid rgba(255,255,255,.4); color: #fff; margin-left: 12px;" onclick="goTo(1)">Restart the journey</button>
+  </div>
+
+  <div class="card" style="margin-top: 28px;">
+    <h2>From uncertain intentions to confident, purposeful giving</h2>
+    <p>This prototype demonstrates how a single, integrated experience can transform giving from <strong>complex</strong> to <strong>simple</strong>, <strong>opaque</strong> to <strong>transparent</strong>, and <strong>fragmented</strong> to <strong>guided</strong> — with Lloyds Foundation expertise visible at every step.</p>
+    <div class="themes" style="margin-top: 14px;">
+      <div class="theme"><div class="match">Complexity → Simplicity</div><h3>Guided journey</h3><p style="margin:0;font-size:13px;">One trusted entry point, no jargon.</p></div>
+      <div class="theme"><div class="match">Opacity → Transparency</div><h3>Verified impact</h3><p style="margin:0;font-size:13px;">Real outcomes, not slogans.</p></div>
+      <div class="theme"><div class="match">Fragmentation → Integration</div><h3>Advisers connected</h3><p style="margin:0;font-size:13px;">Human help when you want it.</p></div>
+      <div class="theme"><div class="match">Invisible → Discoverable</div><h3>Foundation expertise</h3><p style="margin:0;font-size:13px;">Surfaced where clients already are.</p></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ==================== Footer nav ==================== -->
+<div class="nav-footer">
+  <button class="btn ghost" id="prevBtn" onclick="prev()">← Previous</button>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <div style="display: flex; align-items: center; gap: 14px;">
+    <span class="step-label" id="stepLabel">Step 1 of 8 · Entry</span>
+    <button class="btn" id="nextBtn" onclick="next()">Next →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+  /* ===== State ===== */
+  const STEPS = [
+    { id: 1, label: "Entry" },
+    { id: 2, label: "Values quiz" },
+    { id: 3, label: "Your profile" },
+    { id: 4, label: "Charities" },
+    { id: 5, label: "Charity detail" },
+    { id: 6, label: "Adviser" },
+    { id: 7, label: "Dashboard" },
+    { id: 8, label: "Impact" }
+  ];
+  let current = 1;
+  const state = {
+    values: new Set(),
+    legacy: new Set(),
+    how: null,
+    impact: 40,
+    donation: 100,
+    slot: "Tomorrow 10:30am"
+  };
+
+  /* ===== Navigation ===== */
+  function showStep(n) {
+    current = Math.max(1, Math.min(STEPS.length, n));
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.querySelector(`.screen[data-step="${current}"]`);
+    if (el) el.classList.add('active');
+    updateChrome();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function updateChrome() {
+    const dots = document.querySelectorAll('#stepper .dot');
+    dots.forEach((d, i) => {
+      d.classList.remove('active', 'done');
+      if (i + 1 < current) d.classList.add('done');
+      if (i + 1 === current) d.classList.add('active');
+    });
+    document.getElementById('progressFill').style.width = (current / STEPS.length * 100) + '%';
+    document.getElementById('stepLabel').textContent = `Step ${current} of ${STEPS.length} · ${STEPS[current-1].label}`;
+    document.getElementById('prevBtn').style.visibility = current === 1 ? 'hidden' : 'visible';
+    document.getElementById('nextBtn').style.visibility = current === STEPS.length ? 'hidden' : 'visible';
+  }
+  function goTo(n) { showStep(n); }
+  function next() { if (current < STEPS.length) showStep(current + 1); }
+  function prev() { if (current > 1) showStep(current - 1); }
+
+  /* ===== Quiz interactions ===== */
+  document.querySelectorAll('.chips').forEach(group => {
+    const multi = group.dataset.multi === "true";
+    const key = group.dataset.q;
+    if (!key) return;
+    group.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (multi) {
+          chip.classList.toggle('selected');
+          const set = state[key];
+          const v = chip.dataset.v;
+          if (chip.classList.contains('selected')) set.add(v); else set.delete(v);
+        } else {
+          group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          state[key] = chip.dataset.v;
+        }
+      });
+    });
+  });
+
+  const slider = document.getElementById('impactSlider');
+  const readout = document.getElementById('sliderReadout');
+  function describeSlider(v) {
+    if (v < 20) return "Almost entirely local impact";
+    if (v < 45) return "Mostly local impact, with some global reach";
+    if (v < 65) return "A balanced mix of local and global";
+    if (v < 85) return "Mostly global causes, with some local roots";
+    return "Almost entirely global impact";
+  }
+  slider.addEventListener('input', e => {
+    state.impact = +e.target.value;
+    readout.textContent = describeSlider(state.impact);
+  });
+
+  /* ===== Pre-select reasonable defaults so the demo flows ===== */
+  function applyDefaults() {
+    ["children","community"].forEach(v => {
+      const c = document.querySelector(`.chips[data-q="values"] .chip[data-v="${v}"]`);
+      if (c) { c.classList.add('selected'); state.values.add(v); }
+    });
+    ["local","family"].forEach(v => {
+      const c = document.querySelector(`.chips[data-q="legacy"] .chip[data-v="${v}"]`);
+      if (c) { c.classList.add('selected'); state.legacy.add(v); }
+    });
+    const m = document.querySelector(`.chips[data-q="how"] .chip[data-v="monthly"]`);
+    if (m) { m.classList.add('selected'); state.how = "monthly"; }
+  }
+  applyDefaults();
+
+  /* ===== Profile generation ===== */
+  const THEME_LIBRARY = {
+    children:   { title: "Children & Youth Opportunity",  copy: "Helping young people thrive through education, mentoring, and safe spaces.", icon: "👧" },
+    community:  { title: "Strong Local Communities",       copy: "Supporting grassroots organisations doing meaningful work where you live.", icon: "🏘️" },
+    environment:{ title: "A Healthier Planet",             copy: "Funding conservation, climate, and biodiversity work with long-term impact.", icon: "🌱" },
+    medical:    { title: "Better Health for All",          copy: "Backing medical research and frontline health charities.", icon: "🩺" },
+    education:  { title: "Lifelong Learning",              copy: "Investing in education, literacy, and skills.", icon: "📚" },
+    health:     { title: "Health & Wellbeing",             copy: "Mental, physical, and community wellbeing initiatives.", icon: "💚" },
+    poverty:    { title: "Out of Hardship",                copy: "Direct support for those facing poverty, homelessness, and crisis.", icon: "🤝" },
+    arts:       { title: "Culture & Creativity",           copy: "Sustaining the arts, heritage, and cultural life.", icon: "🎨" }
+  };
+  function generateProfile() {
+    if (state.values.size === 0) {
+      showToast("Pick at least one value to continue");
+      return;
+    }
+    const themesEl = document.getElementById('themesGrid');
+    themesEl.innerHTML = "";
+    const picked = [...state.values].slice(0, 4);
+    picked.forEach((v, i) => {
+      const t = THEME_LIBRARY[v];
+      if (!t) return;
+      const matchPct = 98 - i * 4;
+      const div = document.createElement('div');
+      div.className = 'theme';
+      div.innerHTML = `
+        <div class="icon" style="font-size: 22px;">${t.icon}</div>
+        <div class="match">${matchPct}% match with your values</div>
+        <h3>${t.title}</h3>
+        <p style="margin:0; font-size: 13px;">${t.copy}</p>
+      `;
+      themesEl.appendChild(div);
+    });
+    document.getElementById('profile-themes').textContent = picked.length;
+    document.getElementById('profile-charities').textContent = picked.length * 3;
+
+    // Mirror to adviser view
+    const labels = picked.map(v => THEME_LIBRARY[v]?.title.split(' ').slice(0, 2).join(' ')).join(', ');
+    document.getElementById('adv-values').textContent = labels || "Community, Children";
+    const styleMap = { oneoff: "One-off donor", monthly: "Monthly regular giving", legacy: "Legacy / estate planning", explore: "Exploring options" };
+    document.getElementById('adv-style').textContent = styleMap[state.how] || "Exploring";
+
+    goTo(3);
+  }
+
+  /* ===== Filters / donation / etc ===== */
+  function toggleFilter(el) {
+    el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+  function openCharity(key) {
+    goTo(5);
+  }
+  function pickAmount(el, v) {
+    el.parentElement.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    state.donation = v;
+    const map = {
+      25:  "provide <strong>5 school kits</strong> for local children",
+      100: "provide emergency aid for <strong>1 family</strong> this month",
+      250: "fund <strong>one term of tutoring</strong> for a child",
+      500: "support <strong>a family for 3 months</strong> with food, aid, and education"
+    };
+    document.getElementById('impactPreview').innerHTML = `<strong>Your £${v}</strong> will ${map[v]}.`;
+  }
+  function pickSlot(el) {
+    el.parentElement.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+    state.slot = el.textContent;
+  }
+  function confirmDonation() {
+    showToast(`Thank you — £${state.donation} donation confirmed`);
+    setTimeout(() => goTo(7), 900);
+  }
+  function bookAdviser() {
+    showToast(`Video call booked: ${state.slot}`);
+    setTimeout(() => goTo(7), 900);
+  }
+
+  /* ===== Misc ===== */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+  function resetAll() {
+    state.values.clear(); state.legacy.clear(); state.how = null;
+    document.querySelectorAll('.chip.selected').forEach(c => c.classList.remove('selected'));
+    applyDefaults();
+    goTo(1);
+  }
+
+  /* keyboard nav */
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+  });
+
+  updateChrome();
+</script>
+
+</body>
+</html>
